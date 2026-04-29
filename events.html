@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Form</title>
+</head>
+
+<body onload="pageLoaded()">
+
+<h2 onmouseover="hoverTitle(this)" onmouseout="normalTitle(this)">
+    Student Registration
+</h2>
+
+<form onsubmit="return validateForm()">
+
+    <!-- Name -->
+    <input type="text" id="name" placeholder="Enter Name"
+           onfocus="focusField(this)"
+           onblur="blurField(this)"
+           onkeyup="showLength(this)">
+    <span id="msg"></span>
+    <br><br>
+
+    <!-- Age -->
+    <input type="text" id="age" placeholder="Enter Age"
+           onkeypress="allowOnlyNumbers(event)"
+           onkeyup="liveAgeCheck(this)">
+    <br><br>
+
+    <!-- Country -->
+    <select id="country" onchange="countryChanged(this)">
+        <option value="">Select Country</option>
+        <option value="India">India</option>
+        <option value="USA">USA</option>
+    </select>
+    <br><br>
+
+    <!-- Button -->
+    <button type="submit" onclick="buttonClick()">
+        Submit
+    </button>
+
+</form>
+
+<script src="events.js"></script>
+<!-- | Feature           | Concept                     |
+| ----------------- | --------------------------- |
+| Page load alert   | `onload`                    |
+| Input highlight   | `onfocus`, `onblur`         |
+| Live typing check | `onkeyup`                   |
+| Restrict numbers  | `onkeypress`                |
+| Dropdown change   | `onchange`                  |
+| Button click      | `onclick`                   |
+| Hover effect      | `onmouseover`, `onmouseout` |
+| Form validation   | `onsubmit`                  | -->
+
+</body>
+</html>
